@@ -58,6 +58,9 @@ def evaluate(quality: ImageQuality, findings: VisionFindings | None, questionnai
     if q.age_years is not None and q.age_years < 12:
         priority = True
         flags.append(_flag("young_patient", FlagLevel.caution, "Patient is under 12, outside the population the models were trained on."))
+    if q.pregnant_or_breastfeeding:
+        flags.append(_flag("pregnant_or_breastfeeding", FlagLevel.info,
+                           "Pregnancy or breastfeeding reported: retinoids (including adapalene) are avoided; consult your clinician."))
 
     if quality.status == QualityStatus.reject:
         rejected = [c for c in quality.checks if c.status == QualityStatus.reject]

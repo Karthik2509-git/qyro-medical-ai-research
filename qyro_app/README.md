@@ -2,10 +2,14 @@
 
 AI-assisted acne assessment prototype for **dermatologist review**. It does not diagnose.
 
-A photo and a short questionnaire go in. The app checks the photo, runs three vision models,
-applies tested safety rules, picks matching guidance from a small cited library, and has an LLM
-(Groq or Gemini) explain the result in plain language. The LLM's answer is checked before it is
-shown; if the check fails, a safe pre-written explanation is used instead.
+A photo and a short questionnaire go in. The app checks the photo, runs three vision models
+(ONNX Runtime or PyTorch: YOLOv8s lesions, EfficientNet-B0 acne type, EfficientNet-B0 severity),
+applies tested safety rules, picks matching guidance from a cited library (`NICE NG198`, `NHS`, `AAD`),
+and uses an LLM (Gemini or Groq, with optional multimodal visual observation) or the deterministic
+clinical guidance engine to explain the acne type, active-ingredient skincare routine, diet/lifestyle
+habits, severity, and follow-up timeline.
+
+Deployment instructions for **Render** and **Railway** are in [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md).
 
 ```
 photo + questionnaire
@@ -62,7 +66,7 @@ Set in `qyro_app/.env` or the environment.
 |---|---|---|
 | `GROQ_API_KEY` / `GEMINI_API_KEY` | none | LLM key. Whichever is set is used (Groq first). |
 | `QYRO_LLM_PROVIDER` | `auto` | `groq`, `gemini` or `none` (forces the template). |
-| `QYRO_LLM_MODEL` | `openai/gpt-oss-120b` (Groq), `gemini-2.5-flash` (Gemini) | Provider model. Groq retires models, so check `Groq().models.list()` if you get a 404. |
+| `QYRO_LLM_MODEL` | `openai/gpt-oss-120b` (Groq), `gemini-3.5-flash` (Gemini) | Provider model. Groq retires models, so check `Groq().models.list()` if you get a 404. |
 | `QYRO_LLM_TIMEOUT_SECONDS` | `20` | After this, the template is used. |
 | `QYRO_VISION_MODE` | `real` | `mock` returns fixed fake outputs for UI work and tests. |
 

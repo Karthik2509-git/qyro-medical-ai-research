@@ -1,0 +1,10 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7,<3.0
+opencv-python-headless>=4.9
+numpy>=1.26,<3.0
+Pillow>=10
+onnxruntime>=1.19
+groq>=1.0
+google-genai>=1.0

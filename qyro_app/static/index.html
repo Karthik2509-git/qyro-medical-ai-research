@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QYRO Acne Assessment</title>
+  <title>QYRO Medical AI · Clinical Acne Decision Support</title>
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
@@ -11,35 +11,103 @@
     <div class="brand">
       <span class="logo" aria-hidden="true">Q</span>
       <div>
-        <h1>QYRO</h1>
-        <p>Acne assessment · decision-support prototype</p>
+        <h1>QYRO Medical AI</h1>
+        <p>Acne lesion detection, severity grading &amp; clinical guidance prototype</p>
       </div>
     </div>
-    <div id="mode-badge" class="badge" hidden></div>
+    <div class="topbar-right">
+      <span id="health-vision" class="pill pill-muted">Checking models…</span>
+      <span id="health-llm" class="pill pill-muted">Checking LLM…</span>
+      <span id="mode-badge" class="badge" hidden></span>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button id="view-patient" type="button" class="active">Patient View</button>
+        <button id="view-doctor" type="button">Doctor Review</button>
+      </div>
+    </div>
   </header>
 
   <div class="notice" role="note">
-    AI-assisted prototype for dermatologist review. It does not diagnose and is not a substitute for clinical examination.
+    <strong>Clinical Decision-Support Prototype:</strong> Assists dermatologist review using computer vision + evidence-based guidance (NICE NG198, AAD, NHS). It does not replace in-person diagnosis.
   </div>
 
   <main class="layout">
-    <section class="panel" aria-labelledby="input-title">
-      <h2 id="input-title">1. Photo</h2>
-      <label id="dropzone" class="dropzone" for="photo">
-        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-        <span class="dz-icon" aria-hidden="true">⬆</span>
-        <span class="dz-main">Drop a face photo here or <u>browse</u></span>
-        <span class="dz-hint">JPG, PNG or WebP · up to 10 MB · even lighting, no filters</span>
-      </label>
-      <p id="file-name" class="muted small" hidden></p>
+    <!-- LEFT COLUMN: INPUTS -->
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-head">
+        <h2 id="input-title">1. Skin Photo</h2>
+        <span class="muted small">High-res, even lighting</span>
+      </div>
 
-      <h2>2. About the skin</h2>
+      <div class="tabs" role="tablist" aria-label="Photo input method">
+        <button type="button" class="tab active" data-tab="upload" role="tab" aria-selected="true">Upload Photo</button>
+        <button type="button" class="tab" data-tab="camera" role="tab" aria-selected="false">Live Camera</button>
+        <button type="button" class="tab" data-tab="samples" role="tab" aria-selected="false">Sample Cases</button>
+      </div>
+
+      <!-- TAB: UPLOAD -->
+      <div id="tab-upload" class="tab-pane active">
+        <label id="dropzone" class="dropzone" for="photo">
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <span class="dz-icon" aria-hidden="true">&#8679;</span>
+          <span class="dz-main">Drop a clear skin photo here or <u>browse</u></span>
+          <span class="dz-hint">JPG, PNG or WebP &middot; up to 10 MB &middot; no beauty filters</span>
+        </label>
+        <div class="mobile-cam-row">
+          <label class="btn-secondary small-btn" for="mobile-camera-input">
+            <input id="mobile-camera-input" type="file" accept="image/*" capture="user" hidden>
+            Open Device Camera App
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB: LIVE CAMERA -->
+      <div id="tab-camera" class="tab-pane" hidden>
+        <div class="camera-box">
+          <video id="cam-video" autoplay playsinline muted></video>
+          <div class="cam-guide" aria-hidden="true">
+            <div class="cam-oval"></div>
+            <span>Center affected area in even lighting</span>
+          </div>
+          <div id="cam-placeholder" class="cam-placeholder">
+            <p>Click <b>Start Camera</b> to take a sharp clinical photo directly in your browser.</p>
+          </div>
+        </div>
+        <div class="cam-controls">
+          <button id="cam-start" type="button" class="btn-secondary">Start Camera</button>
+          <button id="cam-flip" type="button" class="btn-secondary" hidden>Flip Camera</button>
+          <button id="cam-capture" type="button" class="primary" disabled>Capture Photo</button>
+          <button id="cam-stop" type="button" class="btn-ghost" hidden>Stop</button>
+        </div>
+        <p id="cam-status" class="muted small"></p>
+      </div>
+
+      <!-- TAB: SAMPLE CASES -->
+      <div id="tab-samples" class="tab-pane" hidden>
+        <p class="muted small">One-click test photos for quick doctor evaluation:</p>
+        <div id="samples-list" class="samples-list">
+          <p class="muted small">Loading sample cases…</p>
+        </div>
+      </div>
+
+      <!-- SELECTED PHOTO PREVIEW -->
+      <div id="preview-bar" class="preview-bar" hidden>
+        <img id="preview-thumb" alt="Selected skin photo preview">
+        <div class="preview-meta">
+          <strong id="file-name">Selected photo</strong>
+          <span id="file-dims" class="muted small"></span>
+        </div>
+        <button id="clear-photo" type="button" class="btn-ghost small-btn">Clear</button>
+      </div>
+
+      <hr class="divider">
+
+      <h2>2. Clinical Context</h2>
       <form id="questionnaire" class="form">
         <div class="row">
           <label>Age
             <input type="number" name="age_years" min="0" max="120" placeholder="Unknown">
           </label>
-          <label>How long?
+          <label>Duration
             <select name="duration">
               <option value="unknown">Not sure</option>
               <option value="under_1_month">Under 1 month</option>
@@ -48,67 +116,154 @@
             </select>
           </label>
         </div>
+
+        <label>Skin profile
+          <select name="skin_type">
+            <option value="unknown">Not sure</option>
+            <option value="oily">Oily / acne-prone</option>
+            <option value="combination">Combination</option>
+            <option value="dry_sensitive">Dry or sensitive</option>
+            <option value="normal">Balanced / normal</option>
+          </select>
+        </label>
+
         <fieldset>
-          <legend>Any of these? <span class="muted">(leave unanswered if unsure)</span></legend>
+          <legend>Clinical red flags &amp; context <span class="muted">(leave "Not sure" if unknown)</span></legend>
           <div class="tri" data-field="painful_lumps"><span>Painful deep lumps</span></div>
-          <div class="tri" data-field="scarring"><span>Scarring</span></div>
+          <div class="tri" data-field="scarring"><span>Visible scarring</span></div>
           <div class="tri" data-field="rapid_spread"><span>Spreading quickly</span></div>
           <div class="tri" data-field="fever_or_unwell"><span>Fever or feeling unwell</span></div>
+          <div class="tri" data-field="pregnant_or_breastfeeding"><span>Pregnant or breastfeeding</span></div>
         </fieldset>
-        <label>Current treatment <span class="muted">(optional)</span>
-          <input type="text" name="current_treatment" maxlength="300" placeholder="e.g. benzoyl peroxide wash">
+
+        <label>Current skincare / medicines <span class="muted">(optional)</span>
+          <input type="text" name="current_treatment" maxlength="300" placeholder="e.g. salicylic acid wash, benzoyl peroxide">
         </label>
-        <button id="analyze" type="submit" class="primary" disabled>Analyze photo</button>
+
+        <button id="analyze" type="submit" class="primary analyze-btn" disabled>Analyze Skin &amp; Generate Plan</button>
         <p id="form-error" class="error" role="alert" hidden></p>
       </form>
     </section>
 
+    <!-- RIGHT COLUMN: RESULTS -->
     <section class="panel results" aria-labelledby="results-title" aria-live="polite">
-      <h2 id="results-title">Results</h2>
+      <div class="results-top">
+        <h2 id="results-title">Clinical Assessment &amp; Care Plan</h2>
+        <button id="print-report" type="button" class="btn-secondary small-btn" hidden>Print / Save PDF</button>
+      </div>
+
       <div id="empty" class="empty">
-        <p>Upload a photo and press <b>Analyze photo</b>. Results will appear here.</p>
+        <div class="empty-icon" aria-hidden="true">&#129658;</div>
+        <h3>Ready for Assessment</h3>
+        <p>Capture a live camera photo, upload a photo, or pick a <b>Sample Case</b> on the left, then click <b>Analyze Skin &amp; Generate Plan</b>.</p>
+        <ul class="empty-checklist">
+          <li>Quality gate checks sharpness, lighting, resolution &amp; skin visibility</li>
+          <li>3 vision models localize lesions, predict acne subtype &amp; grade severity</li>
+          <li>LLM &amp; guidance engine builds skincare, diet &amp; follow-up timeline</li>
+        </ul>
       </div>
 
       <div id="loading" class="empty" hidden>
         <div class="spinner" aria-hidden="true"></div>
-        <p>Checking photo quality and running the models…</p>
+        <h3>Analyzing Photo &amp; Clinical Context…</h3>
+        <p>Running quality checks, lesion detection, subtype &amp; severity models, and generating tailored guidance.</p>
       </div>
 
       <div id="output" hidden>
+        <!-- TRIAGE BANNER -->
         <div id="recommendation" class="recommendation"></div>
 
-        <div class="image-wrap">
-          <canvas id="canvas" aria-label="Photo with detected lesions outlined"></canvas>
-          <label class="toggle small"><input id="show-boxes" type="checkbox" checked> Show detected lesions</label>
+        <!-- ACTION TIMELINE CARD -->
+        <div id="timeline-card" class="timeline-card" hidden>
+          <span class="timeline-label">Recommended Timeline &amp; Doctor Consultation Guidance</span>
+          <p id="timeline-text"></p>
         </div>
 
-        <h3>Photo quality</h3>
-        <ul id="quality" class="chips"></ul>
+        <!-- VISUAL INSPECTION + QUALITY -->
+        <div class="visual-grid">
+          <div class="image-wrap">
+            <canvas id="canvas" aria-label="Photo with detected lesions outlined"></canvas>
+            <div class="canvas-controls">
+              <label class="toggle small"><input id="show-boxes" type="checkbox" checked> Show lesion boxes</label>
+              <label class="toggle small">Min conf: <input id="conf-slider" type="range" min="0.25" max="0.75" step="0.05" value="0.25"> <span id="conf-val">25%</span></label>
+              <span class="legend small"><i class="dot high"></i> &ge;50% <i class="dot mid"></i> &lt;50%</span>
+            </div>
+          </div>
 
-        <div id="findings" class="cards"></div>
+          <div class="snapshot-col">
+            <h3>Photo Quality Gate</h3>
+            <ul id="quality" class="chips"></ul>
+            <div id="findings" class="cards"></div>
+          </div>
+        </div>
 
-        <section id="explanation-section" class="explain" hidden>
+        <!-- EXPLANATION & GUIDANCE -->
+        <section id="explanation-section" class="explain-wrap" hidden>
           <div class="explain-head">
-            <h3>Explanation &amp; next steps</h3>
+            <h3>AI Clinical Observation &amp; Care Plan</h3>
             <span id="explain-badge" class="tag"></span>
           </div>
-          <p id="explain-text"></p>
-          <ol id="explain-steps" class="steps"></ol>
-          <p id="explain-uncertainty" class="uncertainty"></p>
+
+          <p id="explain-text" class="lead-summary"></p>
+
+          <div class="insight-grid">
+            <article class="insight-card">
+              <h4>Visual Observation</h4>
+              <p id="obs-text"></p>
+            </article>
+            <article class="insight-card">
+              <h4>Acne Type Breakdown</h4>
+              <p id="type-text"></p>
+            </article>
+            <article class="insight-card">
+              <h4>Severity &amp; Risk Level</h4>
+              <p id="sev-text"></p>
+            </article>
+          </div>
+
+          <!-- SKINCARE ROUTINE -->
+          <div class="care-block">
+            <div class="care-head">
+              <h3>Targeted Skincare Routine &amp; Active Ingredients</h3>
+              <span class="muted small">Introduce one product at a time &amp; patch test</span>
+            </div>
+            <div id="skincare-grid" class="routine-grid"></div>
+            <div id="avoid-box" class="avoid-box" hidden>
+              <strong>What to Avoid</strong>
+              <ul id="avoid-list"></ul>
+            </div>
+          </div>
+
+          <!-- DIET & HABITS -->
+          <div class="care-block">
+            <h3>Diet &amp; Daily Skin Habits</h3>
+            <div id="diet-grid" class="diet-grid"></div>
+          </div>
+
+          <!-- NEXT STEPS + UNCERTAINTY -->
+          <div class="care-block">
+            <h3>Action Checklist</h3>
+            <ol id="explain-steps" class="steps"></ol>
+            <p id="explain-uncertainty" class="uncertainty"></p>
+          </div>
+
           <details class="sources">
-            <summary>Sources used (<span id="source-count">0</span>)</summary>
+            <summary>Clinical Evidence Sources (<span id="source-count">0</span>)</summary>
             <ul id="sources"></ul>
           </details>
         </section>
 
-        <h3>Flags</h3>
-        <ul id="flags" class="flags"></ul>
+        <!-- CLINICAL AUDIT / DOCTOR REVIEW SECTION -->
+        <div id="audit-section" class="audit-section">
+          <h3>Clinical Safety Flags</h3>
+          <ul id="flags" class="flags"></ul>
 
-        <details class="meta">
-          <summary>Model versions, timing and raw output</summary>
-          <dl id="meta"></dl>
-          <pre id="raw"></pre>
-        </details>
+          <details class="meta" id="meta-details">
+            <summary>Model versions, timing &amp; raw API JSON (Doctor / Engineering Audit)</summary>
+            <dl id="meta"></dl>
+            <pre id="raw"></pre>
+          </details>
+        </div>
 
         <p id="disclaimer" class="disclaimer"></p>
       </div>

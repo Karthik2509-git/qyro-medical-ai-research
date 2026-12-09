@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: qyro-medical-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: QYRO_VISION_MODE
+        value: real
+      - key: QYRO_VISION_BACKEND
+        value: onnx
+      - key: QYRO_LLM_VISION
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: QYRO_LLM_PROVIDER
+        value: auto

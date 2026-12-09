@@ -12,10 +12,20 @@ class Duration(str, Enum):
     over_6_months = "over_6_months"
 
 
+class SkinType(str, Enum):
+    unknown = "unknown"
+    oily = "oily"
+    combination = "combination"
+    dry_sensitive = "dry_sensitive"
+    normal = "normal"
+
+
 class Questionnaire(BaseModel):
     """Patient context. Every field allows 'unknown' and nothing is inferred when it is missing."""
     age_years: Optional[int] = Field(default=None, ge=0, le=120)
     duration: Duration = Duration.unknown
+    skin_type: SkinType = SkinType.unknown
+    pregnant_or_breastfeeding: Optional[bool] = None
     painful_lumps: Optional[bool] = None
     fever_or_unwell: Optional[bool] = None
     rapid_spread: Optional[bool] = None
@@ -115,18 +125,49 @@ class NextStep(BaseModel):
     source_ids: list[str] = Field(min_length=1)
 
 
+class SkincareStep(BaseModel):
+    timing: str = Field(max_length=40)  # e.g., "AM", "PM", "AM & PM"
+    ingredient: str = Field(max_length=120)
+    concentration: str = Field(default="", max_length=60)
+    usage: str = Field(max_length=350)
+    purpose: str = Field(max_length=300)
+    caution: str = Field(default="", max_length=250)
+    source_ids: list[str] = Field(min_length=1)
+
+
+class DietGuidanceItem(BaseModel):
+    recommendation: str = Field(max_length=200)
+    rationale: str = Field(max_length=350)
+    source_ids: list[str] = Field(min_length=1)
+
+
 class ExplanationDraft(BaseModel):
     """What the LLM must return. Validated before anything reaches the user."""
-    explanation: str = Field(max_length=1200)
-    next_steps: list[NextStep] = Field(min_length=1, max_length=5)
-    uncertainty_note: str = Field(max_length=500)
+    explanation: str = Field(max_length=1400)
+    visual_observation: str = Field(default="", max_length=800)
+    acne_type_explanation: str = Field(default="", max_length=800)
+    severity_assessment: str = Field(default="", max_length=800)
+    action_timeline: str = Field(default="", max_length=600)
+    skincare_routine: list[SkincareStep] = Field(default_factory=list, max_length=6)
+    diet_recommendations: list[DietGuidanceItem] = Field(default_factory=list, max_length=5)
+    avoid_list: list[str] = Field(default_factory=list, max_length=6)
+    next_steps: list[NextStep] = Field(min_length=1, max_length=6)
+    uncertainty_note: str = Field(max_length=600)
 
 
 class Explanation(BaseModel):
     source: str  # "llm" or "template"
     provider: Optional[str] = None
     model: Optional[str] = None
+    used_vision: bool = False
     explanation: str
+    visual_observation: str = ""
+    acne_type_explanation: str = ""
+    severity_assessment: str = ""
+    action_timeline: str = ""
+    skincare_routine: list[SkincareStep] = []
+    diet_recommendations: list[DietGuidanceItem] = []
+    avoid_list: list[str] = []
     next_steps: list[NextStep]
     uncertainty_note: str
     validation_passed: bool

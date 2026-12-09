@@ -7,10 +7,20 @@ SCHEMA_VERSION = "qyro.findings.v1"
 
 # "real" loads the trained weights; "mock" returns fixed fake outputs for UI work and tests.
 VISION_MODE = os.environ.get("QYRO_VISION_MODE", "real").lower()
+# "auto" prefers ONNX when weights + onnxruntime are available, falling back to PyTorch.
+VISION_BACKEND = os.environ.get("QYRO_VISION_BACKEND", "auto").lower()
+# When true and using a multimodal provider (e.g. Gemini), sends a resized photo alongside structured findings.
+LLM_VISION_ENABLED = os.environ.get("QYRO_LLM_VISION", "true").lower() in ("1", "true", "yes")
 
 DETECTOR_WEIGHTS = REPO_ROOT / "models/production/qyro_acne_v1_best.pt"
 SUBTYPE_WEIGHTS = REPO_ROOT / "models/production/qyro_subtype_v1_best.pt"
 SEVERITY_WEIGHTS = REPO_ROOT / "models/production/qyro_severity_v1_best.pt"
+
+DETECTOR_ONNX = REPO_ROOT / "models/production/qyro_acne_v1_best.onnx"
+SUBTYPE_ONNX = REPO_ROOT / "models/production/qyro_subtype_v1_best.onnx"
+SEVERITY_ONNX = REPO_ROOT / "models/production/qyro_severity_v1_best.onnx"
+
+DEMO_SAMPLES_DIR = REPO_ROOT / "demo_samples"
 
 # Detector settings from models/production/production_config.yaml
 DETECTOR_CONF = 0.25

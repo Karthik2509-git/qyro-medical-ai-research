@@ -1,13 +1,13 @@
 {
-  "corpus_version": "qyro-guidance-draft-2026-10-21",
-  "review_status": "DRAFT: paraphrased summaries of public guidance. Must be checked against the sources and approved by a dermatologist before clinical use.",
+  "corpus_version": "qyro-guidance-draft-2026-12-09",
+  "review_status": "DRAFT: paraphrased summaries of public guidance (NICE NG198, NHS, AAD). Must be checked against the sources and approved by a dermatologist before clinical use.",
   "passages": [
     {
       "id": "G01",
       "title": "Gentle daily skin care",
       "source": "NHS: Acne",
       "url": "https://www.nhs.uk/conditions/acne/",
-      "tags": ["general_care"],
+      "tags": ["general_care", "skincare"],
       "text": "Wash acne-prone skin gently, no more than twice a day, with a mild cleanser and lukewarm water, and avoid harsh scrubbing. Prefer non-comedogenic (oil-free) skincare and make-up products."
     },
     {
@@ -15,7 +15,7 @@
       "title": "Avoid squeezing or picking",
       "source": "NHS: Acne",
       "url": "https://www.nhs.uk/conditions/acne/",
-      "tags": ["general_care", "scarring"],
+      "tags": ["general_care", "scarring", "diet_lifestyle"],
       "text": "Avoid squeezing or picking spots. It can make inflammation worse and increases the risk of scarring."
     },
     {
@@ -23,7 +23,7 @@
       "title": "Treatments take time",
       "source": "NICE guideline NG198: Acne vulgaris management",
       "url": "https://www.nice.org.uk/guidance/ng198",
-      "tags": ["current_treatment", "mild_moderate", "moderate_severe"],
+      "tags": ["current_treatment", "mild_moderate", "moderate_severe", "timeline"],
       "text": "Acne treatments usually take several weeks to show improvement. NICE recommends reviewing a first treatment course at about 12 weeks before deciding whether to change it."
     },
     {
@@ -111,8 +111,88 @@
       "title": "Pregnancy and acne medicines",
       "source": "NHS: Acne",
       "url": "https://www.nhs.uk/conditions/acne/",
-      "tags": ["medicine_safety"],
+      "tags": ["medicine_safety", "pregnancy"],
       "text": "Some acne medicines, including topical and oral retinoids, are not suitable during pregnancy. Tell the clinician if you are pregnant or planning a pregnancy."
+    },
+    {
+      "id": "G15",
+      "title": "Salicylic acid (0.5% to 2%) for clogged pores",
+      "source": "American Academy of Dermatology: Acne skin care",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/tips",
+      "tags": ["comedonal", "mild_moderate", "skincare"],
+      "text": "Salicylic acid (0.5% to 2% cleanser or leave-on treatment) is an oil-soluble beta-hydroxy acid that helps clear clogged pores in blackheads and whiteheads (comedonal acne). Start 2 to 3 times per week and avoid stacking multiple harsh exfoliating acids together."
+    },
+    {
+      "id": "G16",
+      "title": "Niacinamide (2% to 5%) for oil balance and redness",
+      "source": "AAD / Clinical Dermatology Skincare Reference",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "tags": ["general_care", "comedonal", "inflammatory", "skincare", "sensitive_skin"],
+      "text": "Niacinamide (2% to 5% serum or moisturizer) helps calm visible redness, balance surface oil, and support the skin barrier so active acne ingredients are tolerated better."
+    },
+    {
+      "id": "G17",
+      "title": "Benzoyl peroxide (2.5% to 5%) for inflamed spots",
+      "source": "NICE guideline NG198 & AAD Acne Guidance",
+      "url": "https://www.nice.org.uk/guidance/ng198",
+      "tags": ["inflammatory", "mild_moderate", "skincare"],
+      "text": "Benzoyl peroxide (2.5% to 5% wash or thin leave-on gel) targets acne-causing bacteria and reduces inflammation in red papules and pustules. Starting at 2.5% lowers dryness; note it can bleach fabrics and towels."
+    },
+    {
+      "id": "G18",
+      "title": "Adapalene (0.1%) topical retinoid for evening care",
+      "source": "American Academy of Dermatology: Topical Retinoids",
+      "url": "https://www.aad.org/public/diseases/acne",
+      "tags": ["comedonal", "inflammatory", "mild_moderate", "skincare"],
+      "text": "Adapalene 0.1% gel is an over-the-counter topical retinoid that normalizes pore turnover to prevent blackheads, whiteheads, and new inflamed spots. Apply a pea-sized amount at night 2 to 3 nights per week at first, moisturize well, use SPF 30+ sunscreen in the morning, and avoid during pregnancy or breastfeeding."
+    },
+    {
+      "id": "G19",
+      "title": "Azelaic acid (10%) for sensitive skin and post-acne marks",
+      "source": "NICE guideline NG198 & AAD Acne Guidance",
+      "url": "https://www.nice.org.uk/guidance/ng198",
+      "tags": ["inflammatory", "scarring", "sensitive_skin", "skincare", "pregnancy"],
+      "text": "Azelaic acid (10% over-the-counter cream or serum) gently reduces inflammation, helps unclog pores, and fades post-acne dark marks (hyperpigmentation), making it well suited for sensitive or darker skin tones."
+    },
+    {
+      "id": "G20",
+      "title": "Barrier moisturizer and broad-spectrum SPF 30+",
+      "source": "American Academy of Dermatology: Acne skin care",
+      "url": "https://www.aad.org/public/diseases/acne/skin-care/tips",
+      "tags": ["general_care", "sensitive_skin", "skincare"],
+      "text": "Use a gentle, fragrance-free, non-comedogenic moisturizer and daily broad-spectrum SPF 30+ sunscreen to protect the skin barrier and reduce post-acne dark spots. Avoid abrasive scrubs, alcohol-heavy toners, and layering strong acids with retinoids on the same night."
+    },
+    {
+      "id": "G21",
+      "title": "Low-glycemic diet and anti-inflammatory nutrition",
+      "source": "American Academy of Dermatology: Can the right diet get rid of acne?",
+      "url": "https://www.aad.org/public/diseases/acne/causes/diet",
+      "tags": ["diet_lifestyle"],
+      "text": "AAD guidance notes that high-glycemic foods and sugary drinks (white bread, pastries, sweetened beverages) can spike blood sugar and trigger breakouts. Favor low-glycemic whole foods such as vegetables, legumes, whole grains, lean protein, and omega-3-rich foods (fish, walnuts, flaxseed), alongside regular water intake."
+    },
+    {
+      "id": "G22",
+      "title": "Dairy awareness and daily hygiene habits",
+      "source": "American Academy of Dermatology: Diet & Skin Care Tips",
+      "url": "https://www.aad.org/public/diseases/acne/causes/diet",
+      "tags": ["diet_lifestyle"],
+      "text": "Some individuals notice acne flares linked to skim milk or whey protein supplements; keep a simple 2-week food note if flares occur and discuss balanced alternatives with a clinician. Change pillowcases regularly, clean phone screens, rinse sweat gently after workouts, and keep hair oils off the face."
+    },
+    {
+      "id": "G23",
+      "title": "Trial window and when to visit a doctor (1-2 week check; 4-8 week review)",
+      "source": "NHS & AAD Acne Care Timeline",
+      "url": "https://www.nhs.uk/conditions/acne/treatment/",
+      "tags": ["timeline", "mild_moderate"],
+      "text": "For mild, non-urgent acne, introduce one new skincare product at a time and check skin tolerance over 1 to 2 weeks (stop and seek medical advice if severe burning, rash, or worsening occurs). Continue a steady routine for 4 to 8 weeks (and up to 12 weeks) for visible improvement; if there is no change or if painful lumps or scarring appear, visit a doctor or dermatologist."
+    },
+    {
+      "id": "G24",
+      "title": "When skincare alone is not enough",
+      "source": "NICE guideline NG198 & AAD",
+      "url": "https://www.nice.org.uk/guidance/ng198",
+      "tags": ["referral", "moderate_severe", "nodulocystic", "scarring", "timeline"],
+      "text": "Moderate to severe acne (stage 3 or 4), deep painful nodules or cysts, scarring, or rapid spread should be evaluated directly by a doctor or dermatologist rather than relying on over-the-counter skincare for weeks. Prompt clinical treatment helps prevent permanent scarring."
     }
   ]
 }
